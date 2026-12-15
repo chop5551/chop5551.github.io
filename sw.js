@@ -1,6 +1,6 @@
 /* Service worker: мгновенная загрузка и работа офлайн.
    При изменении списка файлов увеличь VERSION. */
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = `love-${VERSION}`;
 
 const CORE = [
@@ -10,7 +10,6 @@ const CORE = [
   "./icons/icon-192.png",
   "./icons/apple-touch-icon.png",
   ...[1, 2, 3, 4, 5].map(i => `./chi/${i}.webp`),
-  ...[1, 2, 3, 4].map(i => `./gusto/${i}.webp`),
 ];
 
 self.addEventListener("install", event => {
@@ -29,7 +28,7 @@ self.addEventListener("fetch", event => {
   const { request } = event;
   if (request.method !== "GET") return;
 
-  // HTML и список десертов: сначала сеть (чтобы изменения появлялись сразу), офлайн — из кэша
+  // HTML: сначала сеть (чтобы изменения появлялись сразу), офлайн — из кэша
   if (request.mode === "navigate" || new URL(request.url).pathname.endsWith(".json")) {
     event.respondWith(
       fetch(request)

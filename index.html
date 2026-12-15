@@ -621,14 +621,14 @@
 
       .surprise-body .actions { padding: 0; width: min(420px, 100%); }
 
-      .dessert-info {
+      .product-info {
         display: grid;
         gap: 6px;
         width: min(440px, 100%);
         text-align: center;
       }
 
-      .dessert-name {
+      .product-name {
         margin: 0;
         font-family: var(--font-display);
         font-style: normal;
@@ -638,7 +638,7 @@
         text-wrap: balance;
       }
 
-      .dessert-meta {
+      .product-meta {
         margin: 0;
         display: flex;
         justify-content: center;
@@ -647,9 +647,9 @@
         color: var(--alt-2);
       }
 
-      .dessert-meta span + span::before { content: "·"; margin-right: 10px; color: var(--text-muted); }
+      .product-meta span + span::before { content: "·"; margin-right: 10px; color: var(--text-muted); }
 
-      .dessert-desc {
+      .product-desc {
         margin: 0;
         font-size: 14px;
         line-height: 1.5;
@@ -657,7 +657,7 @@
         text-wrap: pretty;
       }
 
-      .dessert-link {
+      .product-link {
         justify-self: center;
         margin-top: 2px;
         font-size: 14px;
@@ -880,11 +880,11 @@
     </div>
     <div class="surprise-body">
       <img class="preview-img" id="surpriseImage" alt="Сюрприз" decoding="async" referrerpolicy="no-referrer" />
-      <div class="dessert-info" id="dessertInfo" hidden>
-        <h3 class="dessert-name" id="dessertName"></h3>
-        <p class="dessert-meta" id="dessertMeta"></p>
-        <p class="dessert-desc" id="dessertDesc"></p>
-        <a class="dessert-link" id="dessertLink" target="_blank" rel="noopener">Посмотреть на сайте Gusto →</a>
+      <div class="product-info" id="productInfo" hidden>
+        <h3 class="product-name" id="productName"></h3>
+        <p class="product-meta" id="productMeta"></p>
+        <p class="product-desc" id="productDesc"></p>
+        <a class="product-link" id="productLink" target="_blank" rel="noopener">Открыть меню Sista Feels →</a>
       </div>
       <div class="actions">
         <button class="btn btn--violet btn--wide" id="btnSurpriseAgain" type="button">🎁 Другой сюрприз</button>
@@ -899,10 +899,180 @@
        ========================================================= */
     const CONFIG = {
       photos: range(40).map(i => `./img/${i}.webp`),
-      // Актуальные десерты с gustobakery.ru/deserty — список обновляет GitHub Actions раз в день.
-      // Если он недоступен, показываются локальные картинки из gusto/.
-      dessertsUrl: "./gusto/desserts.json",
-      surprises: range(4).map(i => `./gusto/${i}.webp`),
+      surprises: /* SISTA_START */
+[
+  {
+    "name": "Матча",
+    "price": "370 ₽",
+    "image": "./sista/small_matcha_latte_3826112c69.jpg"
+  },
+  {
+    "name": "Капучино 200мл",
+    "price": "300 ₽",
+    "image": "./sista/small_kapuch_200_b40d26b08b.jpg"
+  },
+  {
+    "name": "Овсяная каша с ягодами и бананом",
+    "price": "490 ₽",
+    "image": "./sista/small_DSC_8619_1_965056d5de.jpg"
+  },
+  {
+    "name": "Капучино 260 мл",
+    "price": "350 ₽",
+    "image": "./sista/small_kapuch_300_1ba7f4af9b.jpg"
+  },
+  {
+    "name": "РАФ 280мл",
+    "price": "400 ₽",
+    "image": "./sista/small_raf_efd5e183b2.jpg"
+  },
+  {
+    "name": "Фильтр 200мл",
+    "price": "250 ₽",
+    "image": "./sista/small_filtr_200_e9114d10f2.jpg"
+  },
+  {
+    "name": "Латте 280мл",
+    "price": "350 ₽",
+    "image": "./sista/small_kapuch_300_461dab84d1.jpg"
+  },
+  {
+    "name": "Флэт-уайт",
+    "price": "350 ₽",
+    "image": "./sista/small_12_b8859ecec4.jpg"
+  },
+  {
+    "name": "Фильтр 300мл",
+    "price": "290 ₽",
+    "image": "./sista/small_filtr_300_524adc53b0.jpg"
+  },
+  {
+    "name": "Эспрессо 40мл",
+    "price": "250 ₽",
+    "image": "./sista/small_1_6f56e810b8.jpg"
+  },
+  {
+    "name": "Воронка",
+    "price": "350 ₽",
+    "image": "./sista/small_kofe16_47a8d59c35.jpg"
+  },
+  {
+    "name": "Какао",
+    "price": "350 ₽",
+    "image": "./sista/small_10_865793e7fa.jpg"
+  },
+  {
+    "name": "Американо 300мл",
+    "price": "250 ₽",
+    "image": "./sista/small_Amerikano_300_3854d61b59.jpg"
+  },
+  {
+    "name": "Апельсиновый",
+    "price": "400 ₽",
+    "image": "./sista/small_0_1_c20a713258.jpg"
+  },
+  {
+    "name": "Матча тоник",
+    "price": "370 ₽",
+    "image": "./sista/small_foto2_b6d4fed0cb.jpg"
+  },
+  {
+    "name": "Эспрессо тоник",
+    "price": "400 ₽",
+    "image": "./sista/small_foto3_baec150ddb.jpg"
+  },
+  {
+    "name": "Чиабатта с авокадо и рыбой",
+    "price": "580 ₽",
+    "image": "./sista/small_IMG_0179_1176aefc5c.JPG"
+  },
+  {
+    "name": "Сэндвич с тунцом и двойным сыром",
+    "price": "580 ₽",
+    "image": "./sista/small_tuna_sendvich_4293612098.png"
+  },
+  {
+    "name": "Американо 200мл",
+    "price": "250 ₽",
+    "image": "./sista/small_amerika_200_306637fba4.jpg"
+  },
+  {
+    "name": "Лот Сырный",
+    "price": "200 ₽",
+    "image": "./sista/small_DSC_8659_1_fe107a9f27.jpg"
+  },
+  {
+    "name": "Лот Корнишоны",
+    "price": "200 ₽",
+    "image": "./sista/small_DSC_8639_1_4cc8cf5825.jpg"
+  },
+  {
+    "name": "Лот Финики",
+    "price": "200 ₽",
+    "image": "./sista/small_DSC_5968_06c6f095bb.jpg"
+  },
+  {
+    "name": "Сендвич с курицей и джемом",
+    "price": "520 ₽",
+    "image": "./sista/small_DSC_8667_1_337e87b6ce.jpg"
+  },
+  {
+    "name": "Сендвич сырный ветчина/ курица",
+    "price": "580 ₽",
+    "image": "./sista/small_DSC_8679_a70c36125b.jpg"
+  },
+  {
+    "name": "Сырники без сахара",
+    "price": "460 ₽",
+    "image": "./sista/small_DSC_8582_1_3f8077d50a.jpg"
+  },
+  {
+    "name": "Сырники с сахаром",
+    "price": "460 ₽",
+    "image": "./sista/small_DSC_8582_1_3f8077d50a.jpg"
+  },
+  {
+    "name": "СвитШот",
+    "price": "3100 ₽",
+    "image": "./sista/small_IMG_8381_90b3abd436.jpg"
+  },
+  {
+    "name": "Полента с печеными яблоками",
+    "price": "490 ₽",
+    "image": "./sista/small_kashka_56fe62bc54.png"
+  },
+  {
+    "name": "Тост с рийетом из тунца",
+    "price": "450 ₽",
+    "image": "./sista/small_tostes_9679d037e5.png"
+  },
+  {
+    "name": "Сэндвич запеченные овощи",
+    "price": "580 ₽",
+    "image": "./sista/small_sen_43ae84b6fc.png"
+  },
+  {
+    "name": "NEW шапка Sista красная",
+    "price": "2580 ₽",
+    "image": "./sista/small_IMG_5556_2_0b93efddb8.jpg"
+  },
+  {
+    "name": "NEW шапка Sista зеленая",
+    "price": "2580 ₽",
+    "image": "./sista/small_IMG_5551_2_da9af49971.jpg"
+  },
+  {
+    "name": "NEW шапка Sista синяя",
+    "price": "2580 ₽",
+    "image": "./sista/small_IMG_5573_efc8fa3d8b.JPG"
+  },
+  {
+    "name": "Маковая каша с финиками и пармезаном",
+    "price": "490 ₽",
+    "image": "./sista/small_IMG_9867_5448ef1b8b.jpeg"
+  }
+]
+/* SISTA_END */,
       chihuahuas: range(5).map(i => `./chi/${i}.webp`),
       calendar: {
         "понедельник": ["понедельник", "понедельник_2", "понедельник_3"],
@@ -1144,67 +1314,38 @@
     /* ---------- Сюрприз ---------- */
     const surpriseModal = $("#surpriseModal");
     const surpriseImage = $("#surpriseImage");
-    const dessertInfo = $("#dessertInfo");
-    const localSurprises = CONFIG.surprises.map(image => ({ image }));
-    let nextSurprise = shuffleBag(localSurprises);
-    let dessertsLoaded;
+    const productInfo = $("#productInfo");
+    const nextSurprise = shuffleBag(CONFIG.surprises);
+    surpriseImage.addEventListener("error", () => { surpriseImage.hidden = true; });
 
-    /** Загружает список десертов один раз; при ошибке остаёмся на локальных картинках. */
-    function loadDesserts() {
-      dessertsLoaded ??= fetch(CONFIG.dessertsUrl, { cache: "no-cache" })
-        .then(res => (res.ok ? res.json() : null))
-        .then(data => {
-          const items = (data?.items ?? []).filter(d => d?.image && d?.name);
-          if (items.length) nextSurprise = shuffleBag(items);
-        })
-        .catch(() => {});
-      return dessertsLoaded;
-    }
-
-    function loadImage(src) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.referrerPolicy = "no-referrer";
-        img.onload = () => img.decode().then(() => resolve(true), () => resolve(true));
-        img.onerror = () => resolve(false);
-        img.src = src;
-      });
-    }
-
-    async function showSurprise() {
-      await loadDesserts();
-      let item = nextSurprise();
-      // если картинка десерта не загрузилась — пробуем ещё пару, потом локальную
-      for (let tries = 0; !(await loadImage(item.image)); tries++) {
-        item = tries < 2 ? nextSurprise() : pick(localSurprises);
-        if (tries > 3) break;
-      }
-
+    function showSurprise() {
+      const item = nextSurprise();
+      surpriseImage.hidden = false;
       surpriseImage.classList.remove("fade-in");
       surpriseImage.src = item.image;
       surpriseImage.alt = item.name ?? "Сюрприз";
       void surpriseImage.offsetWidth;
       surpriseImage.classList.add("fade-in");
 
-      dessertInfo.hidden = !item.name;
+      productInfo.hidden = !item.name;
       if (item.name) {
-        $("#dessertName").textContent = item.name;
-        $("#dessertMeta").replaceChildren(...[item.weight, item.price].filter(Boolean).map(t => {
+        $("#productName").textContent = item.name;
+        $("#productMeta").replaceChildren(...[item.weight, item.price].filter(Boolean).map(t => {
           const span = document.createElement("span");
           span.textContent = t;
           return span;
         }));
-        $("#dessertDesc").textContent = item.description ?? "";
-        $("#dessertLink").href = item.url ?? "https://gustobakery.ru/deserty";
-        dessertInfo.classList.remove("fade-in");
-        void dessertInfo.offsetWidth;
-        dessertInfo.classList.add("fade-in");
+        $("#productDesc").textContent = item.description ?? "";
+        $("#productLink").href = "https://sistafeels.ru/shop";
+        productInfo.classList.remove("fade-in");
+        void productInfo.offsetWidth;
+        productInfo.classList.add("fade-in");
       }
     }
 
     $("#btnSurprise").addEventListener("click", async () => {
       haptic();
-      await showSurprise();
+      showSurprise();
       surpriseModal.showModal();
     });
     $("#btnSurpriseAgain").addEventListener("click", () => { haptic(); showSurprise(); });
@@ -1258,7 +1399,7 @@
     /* ---------- Прогрев: подгружаем самое нужное в простое ---------- */
     const idle = window.requestIdleCallback ?? (cb => setTimeout(cb, 400));
     idle(() => {
-      loadDesserts();
+
       preload(upcoming);
       CONFIG.chihuahuas.forEach(preload);
     });
